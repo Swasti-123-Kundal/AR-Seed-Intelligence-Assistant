@@ -1,0 +1,213 @@
+/* Sci-Fi AR HUD Core Variables */
+:root {
+  --jarvis-cyan: #0ff;
+  --jarvis-green: #39ff14;
+  --jarvis-orange: #ff9900;
+  --jarvis-red: #ff003c;
+}
+
+/* Base Camera Filter */
+.hud-camera-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.4) contrast(1.2) sepia(0.3) hue-rotate(180deg) saturate(1.5);
+  /* Fallback or base styling for a cool techy camera look */
+}
+
+/* The Grid Overlay */
+.hud-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Radar Sweep */
+.hud-radar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80vw;
+  height: 80vw;
+  max-width: 800px;
+  max-height: 800px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  box-shadow: inset 0 0 50px rgba(0, 255, 255, 0.05);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hud-radar::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  transform-origin: 0 0;
+  background: linear-gradient(45deg, rgba(0, 255, 255, 0) 0%, rgba(0, 255, 255, 0.4) 100%);
+  animation: radar-spin 4s linear infinite;
+}
+
+@keyframes radar-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scanline Effect */
+.hud-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 255, 255, 0.1) 50%,
+      rgba(0, 255, 255, 0.1));
+  background-size: 100% 4px;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Glassmorphism Cards */
+.hud-card {
+  background: rgba(0, 20, 30, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 4px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(0, 255, 255, 0.05);
+  color: var(--jarvis-cyan);
+  font-family: 'Courier New', Courier, monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Corner Accents for Cards */
+.hud-card::before,
+.hud-card::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--jarvis-cyan);
+}
+
+.hud-card::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hud-card::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+/* Text Flicker */
+.hud-text-flicker {
+  animation: flicker 4s infinite;
+}
+
+@keyframes flicker {
+
+  0%,
+  19.999%,
+  22%,
+  62.999%,
+  64%,
+  64.999%,
+  70%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 5px currentColor;
+  }
+
+  20%,
+  21.999%,
+  63%,
+  63.999%,
+  65%,
+  69.999% {
+    opacity: 0.4;
+    text-shadow: none;
+  }
+}
+
+/* UI Glitch */
+.hud-glitch:hover {
+  animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  color: var(--jarvis-green);
+  border-color: var(--jarvis-green);
+}
+
+@keyframes glitch-skew {
+  0% {
+    transform: skew(0deg);
+  }
+
+  20% {
+    transform: skew(-10deg);
+  }
+
+  40% {
+    transform: skew(10deg);
+  }
+
+  60% {
+    transform: skew(-5deg);
+  }
+
+  80% {
+    transform: skew(5deg);
+  }
+
+  100% {
+    transform: skew(0deg);
+  }
+}
+
+/* Warning State */
+.hud-card.warning {
+  border-color: var(--jarvis-red);
+  color: var(--jarvis-red);
+  box-shadow: 0 0 15px rgba(255, 0, 60, 0.3), inset 0 0 20px rgba(255, 0, 60, 0.1);
+}
+
+.hud-card.warning::before,
+.hud-card.warning::after {
+  border-color: var(--jarvis-red);
+}
+
+/* Success State */
+.hud-card.success {
+  border-color: var(--jarvis-green);
+  color: var(--jarvis-green);
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3), inset 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.hud-card.success::before,
+.hud-card.success::after {
+  border-color: var(--jarvis-green);
+}
