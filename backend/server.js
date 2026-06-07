@@ -18,22 +18,19 @@ if (process.env.MONGO_URI && process.env.MONGO_URI !== 'your_mongodb_connection_
 
 const app = express();
 
+// ✅ CORS setup (only once)
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
-  'http://localhost:5173',
-  'http://127.0.0.1:5173'
+  process.env.FRONTEND_URL,   // Vercel frontend URL
+  "http://localhost:5173",    // local dev
+  "http://127.0.0.1:5173"     // local dev
 ].filter(Boolean);
 
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
+  origin: allowedOrigins,
   credentials: true
 }));
+
+// Middleware
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
@@ -58,7 +55,7 @@ app.use('/api/weather', weatherRoutes);
 app.use('/api/brands', brandRoutes);
 app.use('/api/searches', searchRoutes);
 
-// Global Error Handler (Catches body-parser or unhandled sync errors)
+// Global Error Handler
 app.use((err, req, res, next) => {
   console.error('Unhandled Global Error:', err);
   res.status(500).json({
@@ -69,6 +66,7 @@ app.use((err, req, res, next) => {
   });
 });
 
+// Port handling
 const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
