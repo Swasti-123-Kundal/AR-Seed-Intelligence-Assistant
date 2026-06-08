@@ -212,6 +212,10 @@ const ScannerPage = () => {
   }, [weatherData]);
 
   const handleScan = async () => {
+    if (!weatherData) {
+      alert("Still syncing environment data from backend. Please wait a few seconds...");
+      return;
+    }
     if (!videoRef.current) return;
     const video = videoRef.current;
     const canvas = canvasRef.current;
@@ -225,6 +229,11 @@ const ScannerPage = () => {
   };
 
   const handleFileUpload = (e) => {
+    if (!weatherData) {
+      alert("Still syncing environment data from backend. Please wait a few seconds...");
+      e.target.value = null;
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
     
@@ -544,8 +553,7 @@ const ScannerPage = () => {
           {/* Gallery Upload Button */}
           <button 
             onClick={() => fileInputRef.current?.click()}
-            disabled={!weatherData}
-            className="w-14 h-14 bg-slate-800 rounded-full flex items-center justify-center border-2 border-white/20 active:scale-95 transition-transform disabled:opacity-50 shadow-lg"
+            className={`w-14 h-14 bg-slate-800 rounded-full flex items-center justify-center border-2 border-white/20 transition-transform shadow-lg ${!weatherData ? 'opacity-50 cursor-wait' : 'active:scale-95'}`}
           >
             <ImagePlus size={24} className="text-white" />
           </button>
@@ -561,8 +569,7 @@ const ScannerPage = () => {
           {/* Camera Scan Button */}
           <button 
             onClick={handleScan}
-            disabled={!weatherData}
-            className="w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.5)] border-4 border-white/20 active:scale-95 transition-transform disabled:opacity-50"
+            className={`w-20 h-20 bg-emerald-500 rounded-full flex items-center justify-center border-4 border-white/20 transition-transform ${!weatherData ? 'opacity-50 cursor-wait shadow-none' : 'active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.5)]'}`}
           >
             <Camera size={32} className="text-white" />
           </button>
